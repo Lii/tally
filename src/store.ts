@@ -114,6 +114,8 @@ export class Store {
   constructor(path: string) {
     this.db = new DatabaseSync(path);
     this.db.exec("PRAGMA foreign_keys = ON");
+    // The web app and the MCP server may share one file: wait for a lock instead of failing.
+    this.db.exec("PRAGMA busy_timeout = 5000");
     this.db.exec(SCHEMA);
   }
 
