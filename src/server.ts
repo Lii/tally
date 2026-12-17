@@ -7,7 +7,7 @@ import { Checker, isRecord, ValidationError } from "./validate";
 
 const PAGE = new URL("../public/index.html", import.meta.url);
 const MAX_BODY = 64 * 1024;
-const STATUSES: readonly Status[] = ["draft", "sent", "paid", "void"];
+export const STATUSES: readonly Status[] = ["draft", "sent", "paid", "void"];
 
 export interface AppOptions {
   businessName?: string;
@@ -47,7 +47,7 @@ async function readJson(req: IncomingMessage): Promise<Record<string, unknown>> 
   return body;
 }
 
-function parseClient(body: Record<string, unknown>): Omit<Client, "id"> {
+export function parseClient(body: Record<string, unknown>): Omit<Client, "id"> {
   const check = new Checker(body);
   const client = {
     name: check.text("name", 120),
@@ -59,7 +59,7 @@ function parseClient(body: Record<string, unknown>): Omit<Client, "id"> {
   return client;
 }
 
-function parseInvoice(body: Record<string, unknown>): NewInvoice {
+export function parseInvoice(body: Record<string, unknown>): NewInvoice {
   const check = new Checker(body);
   const clientId = check.integer("clientId", 1, Number.MAX_SAFE_INTEGER);
   const issueDate = check.date("issueDate");
